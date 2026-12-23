@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aurelia Academy · IELTS 3.5 · Week 5</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#14102B;--mu:#675F84;--bg:#F5F3FB;--line:#E3DDF3;--p:#5B2BD0;--pd:#2D1478;--lav:#EEE9FF;--gold:#C9A25B;--ok:#0F7F5A;--okb:#E5F6EE;--no:#C12E4A;--nob:#FDECEF;--card:#fff;--hd:#2D1478;--f:"Montserrat",system-ui,"Segoe UI",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--ink:#EEEAFF;--mu:#A99FCE;--bg:#0D0824;--line:#2B2255;--lav:#2A1F57;--card:#171039;--hd:#D2C3FF;--p:#9272F2;--okb:#0F3A2B;--nob:#3C1526}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(800px 380px at 100% 0,rgba(124,77,235,.1),transparent 70%),var(--bg);color:var(--ink);font:500 15.5px/1.65 var(--f);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #8E6BF0;outline-offset:2px}
+#app{flex:1;width:100%}
+.mk{flex:none;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#C9A25B,#F3DFAE);color:#2D1478;display:grid;place-items:center;font-weight:800}
+.bn,.ft{display:flex;gap:12px;align-items:center;padding:12px max(16px,calc((100% - 780px)/2));background:#120833;color:#fff;font-size:13px}
+.bn b{letter-spacing:.26em;font-size:12px}.bn small{display:block;color:#CDBBFF;font-size:11px}
+.ft{justify-content:center;border-top:3px solid var(--gold)}.ft b{color:var(--gold)}
+body.q .bn{display:none}
+.hero{color:#fff;padding:clamp(40px,8vw,96px) clamp(18px,5vw,72px) clamp(70px,9vw,110px);background:radial-gradient(600px 360px at 90% -10%,rgba(201,162,91,.4),transparent 60%),radial-gradient(560px 420px at 0 100%,rgba(124,77,235,.55),transparent 60%),linear-gradient(160deg,#150A3D,#2D1478 62%,#120833);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero>*{position:relative;max-width:780px;margin-left:auto;margin-right:auto}
+.br{display:inline-block;font-weight:800;letter-spacing:.22em;font-size:11px;color:#F3DFAE;border:1px solid rgba(243,223,174,.45);border-radius:999px;padding:6px 14px}
+.hero h1{font:800 clamp(34px,6.4vw,66px)/1.05 var(--f);letter-spacing:-.035em;margin:20px 0 16px}.hero h1 i{font-style:normal;color:#CDBBFF;font-weight:700}
+.hero p{max-width:560px;color:#DCD2FB;margin:0 0 26px}
+.card{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:18px;backdrop-filter:blur(10px)}
+#nm{flex:1 1 240px;padding:14px 18px;border-radius:999px;border:0;font-size:16px;background:#fff;color:#16102E}
+.rk{flex:1 1 200px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#D9CEFA}.rk b{display:block;font:800 26px var(--f);letter-spacing:0;color:#F3DFAE}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.map{max-width:820px;margin:-44px auto 0;padding:0 clamp(14px,4vw,28px) 70px;display:grid;gap:12px;position:relative}
+.tile{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 18px;box-shadow:0 18px 40px -28px rgba(45,20,120,.55);transition:.25s}
+.tile:hover:not(:disabled){transform:translateY(-3px);border-color:#B79BF5}
+.tile b{display:block;font:700 17px var(--f)}.tile small{color:var(--mu);font-size:12.5px}.tile>span:nth-child(2){flex:1}
+.tn{flex:none;width:46px;height:46px;border-radius:16px;background:var(--lav);color:var(--p);display:grid;place-items:center;font:800 17px var(--f)}
+.tile.nx{border-color:var(--p);box-shadow:0 0 0 4px rgba(91,43,208,.16)}.tile.dn .tn{background:var(--ok);color:#fff}.tile.lk{opacity:.5;cursor:not-allowed;box-shadow:none}
+.tile.fin{background:linear-gradient(135deg,#2D1478,#5B2BD0);color:#fff;border:0}.tile.fin small{color:#DCD0FF}.tile.fin .tn{background:rgba(255,255,255,.18);color:#fff}
+.sr{font-size:13px;font-weight:800;color:var(--p);white-space:nowrap}
+.rs{display:block;margin:8px auto 0;border:0;background:none;color:var(--mu);font-size:12px;text-decoration:underline}
+.tb{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:12px max(14px,calc((100% - 780px)/2));background:var(--bg);border-bottom:1px solid var(--line)}
+.tb .mk{width:30px;height:30px;font-size:13px}.tbn{font-weight:800;letter-spacing:.22em;font-size:11px;color:var(--hd);white-space:nowrap}
+.bk{flex:none;border:1px solid var(--line);background:var(--card);border-radius:50%;width:38px;height:38px}
+.pg{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--gold));transition:width .5s}
+.cbx{min-width:44px;font-weight:800;color:var(--p);text-align:right;font-size:13px}
+.qc,.res{max-width:820px;margin:0 auto;padding:28px clamp(14px,4vw,28px) 90px}.res{max-width:700px;text-align:center;padding-top:40px}
+.mt{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--p)}
+.qc h2{font:700 clamp(20px,3.2vw,26px)/1.4 var(--f);margin:8px 0 18px}.qc h2.big{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em}
+.bi{border-left:4px solid var(--gold);background:var(--card);border-radius:0 16px 16px 0;padding:12px 16px;margin:0 0 16px}.bi p{margin:0}
+.vi{color:var(--mu);font-size:13.5px;margin-top:6px!important}.vi b{background:var(--lav);color:var(--p);font-size:10px;letter-spacing:.1em;border-radius:6px;padding:2px 6px;margin-right:8px}
+.gd{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px 20px 16px;margin-bottom:14px}.gd h3{font:700 18px var(--f);color:var(--hd)}.gd p{margin:8px 0}.gd .bi{background:none;padding:0 0 0 14px}
+.gx{color:var(--hd);background:var(--lav);border-radius:12px;padding:8px 12px;font-size:14px}
+.er{background:var(--nob);color:var(--no);border-radius:12px;padding:8px 12px;font-size:14px}
+.il{background:linear-gradient(135deg,#FFF7E0,#FBEFC9);color:#5a4208;border-radius:12px;padding:8px 12px;font-size:14px}
+.ck{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px}.ck input{width:20px;height:20px;margin-top:3px;accent-color:#5B2BD0}.ck .bi{border:0;padding:0;margin:0;background:none}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14px}.vw b{font-size:17px;color:var(--hd)}.vw small{color:var(--p);font-weight:700}.vw p{margin:2px 0}.vw em{color:var(--mu);font-size:12px}
+.sp{border:0;background:var(--lav);border-radius:50%;width:28px;height:28px;margin-left:4px}
+.ps{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--p);border-radius:16px;padding:14px 18px;margin:0 0 16px;font-size:14.5px;line-height:1.75}.ps b{font-size:11px;letter-spacing:.1em;color:var(--p)}.ps p{margin:6px 0 0}
+.os{display:grid;gap:10px}
+.op{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;transition:.2s}
+.op i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lav);color:var(--p);display:grid;place-items:center;font:700 14px var(--f);font-style:normal}
+.op:hover:not(:disabled){border-color:var(--p)}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.ok i{background:var(--ok);color:#fff}.op.no{border-color:var(--no);background:var(--nob)}.op.no i{background:var(--no);color:#fff}
+.in,textarea{width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:16px;margin-bottom:12px}
+textarea{min-height:90px;resize:vertical}.in:focus,textarea:focus{border-color:var(--p);outline:0}
+.ans{min-height:54px;border:2px dashed var(--line);border-radius:16px;padding:10px 14px;font-weight:700;margin-bottom:12px}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tkb{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;font-weight:700}.tkb:disabled{opacity:.35}
+.fb{margin:18px 0 12px;padding:16px 18px;border-radius:20px;font-size:14.5px}.fb b{font:700 18px var(--f)}.fb p{margin:8px 0 0}.fb u{text-decoration:none;font-weight:800}
+.fb.g{background:var(--okb);color:#0a5a40}.fb.b{background:var(--nob);color:#7d1a2f}
+@media(prefers-color-scheme:dark){.fb.g{color:#7EE6B8}.fb.b{color:#FFA3B5}}
+.btn{border:0;border-radius:999px;padding:14px 28px;font-weight:800;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;min-height:50px;box-shadow:0 16px 28px -16px var(--p)}
+.btn.s{background:var(--card);color:var(--hd);border:1.5px solid var(--line);box-shadow:none}
+.ac{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ring{--v:0;width:170px;height:170px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--v)*1%),var(--line) 0)}
+.ring b{display:grid;place-items:center;width:136px;height:136px;border-radius:50%;background:var(--bg);font:800 48px var(--f)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 8px}.stats b{display:block;font:800 26px var(--f)}.stats small{color:var(--mu);font-weight:700}
+.sh{font:800 18px var(--f);text-align:left;margin:26px 0 10px}
+.wi,.cl{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:12px;font-size:14px}.wt{font-weight:700;margin-bottom:8px}.cl{background:var(--okb);border-color:rgba(15,127,90,.3)}.cl small{font-weight:800;color:var(--ok)}.cl b{display:block}.cl p,.wi p{margin:4px 0 0;color:var(--mu)}
+.ms{text-align:left;margin-bottom:12px;font-size:14px;font-weight:700}.ms small{color:var(--mu);font-weight:600}.ms .bar{background:var(--line);height:10px;margin-top:4px}.ms .bar i{background:linear-gradient(90deg,var(--p),var(--gold))}.ms.lo .bar i{background:var(--no)}
+.chip{border:1px solid var(--line);background:var(--lav);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;color:var(--hd);margin-top:6px}.chip:hover{border-color:var(--p)}
+.cg{background:linear-gradient(135deg,#2D1478,#5B2BD0);color:#fff;border-radius:22px;padding:16px 18px;margin:14px 0;text-align:left}
+.cnt{font-size:12.5px;color:var(--mu);margin:-6px 0 8px}
+@media(max-width:560px){.tbn{display:none}.tile{padding:14px}.vg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#cont{width:100%;background:#F3DFAE;color:#2D1478;box-shadow:none}.ans{display:flex;flex-wrap:wrap;gap:8px}.ans .tkb:disabled{opacity:1}.btn:active,.tkb:active{transform:scale(.97)}
+.gd h4{font:800 14px var(--f);color:var(--p);margin:18px 0 4px}.ln{margin:0;padding:0;list-style:none}.ln li{padding:8px 0 8px 14px;border-left:3px solid var(--line);margin:8px 0}.ln .vi{display:block}.pr{display:none;text-align:left}.pdfbox{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px 20px 18px;margin:22px 0}
+@page{margin:14mm}@media print{.bn,.ft,.tb,.ac,.pdfbox,.chip{display:none!important}.pr{display:block}:root{--ink:#14102B;--mu:#675F84;--bg:#fff;--line:#E3DDF3;--p:#5B2BD0;--lav:#EEE9FF;--card:#fff;--hd:#2D1478;--okb:#E5F6EE;--nob:#FDECEF}body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.gd,.wi,.ms,.stats,.ring{break-inside:avoid}}
+.eno .vi{display:none}
+.lgw{position:sticky;top:62px;z-index:4;padding:8px 0;margin-bottom:6px;background:linear-gradient(var(--bg) 75%,transparent)}
+.lg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 8px 20px -14px rgba(45,20,120,.5)}
+.lg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:12px;color:var(--mu);transition:.2s}
+.lg button[aria-pressed=true]{background:var(--p);color:#fff}
+.sub{display:none;text-align:left}.sbt{white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:4px 0 12px;font-size:13.5px;min-height:38px}.sbi h4{margin:12px 0 2px;font-size:14px;color:var(--p)}
+.vb{background:linear-gradient(135deg,#FFF7E0,#FBEFC9);color:#5a4208;border-radius:20px;padding:6px 18px 14px;margin:0 0 14px}.vb h3{font:800 17px var(--f);margin:12px 0 6px}.vb .vi{color:#7a5d17}.vb .vi b{background:#F3DFAE;color:#5a4208}.vb .ln li{border-left-color:#C9A25B}
+.prg{font-weight:800;color:var(--p);font-size:13px;margin:0 0 12px;position:sticky;top:62px;z-index:3;background:var(--bg);padding:6px 0}
+.er[hidden]{display:none}.tp{margin:0}
+@media print{.sub{display:block}textarea,.np,.lgw{display:none!important}.sbi{break-inside:avoid}.pr{break-before:page}.sbt{border-color:#cfc7ea}}
+.vw small{display:block;margin:2px 0;font-weight:600}.lgw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lgl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.ex{display:grid;gap:8px;margin-top:10px}.ex p{margin:0;padding:10px 14px;border-radius:14px;background:var(--card);font-size:14px;line-height:1.65;color:var(--ink)}.ex .vi2{background:var(--lav);color:var(--hd)}.ex b:first-child{display:inline-block;font:800 10px var(--f);letter-spacing:.1em;background:var(--p);color:#fff;border-radius:6px;padding:2px 7px;margin-right:8px}
+.fb{animation:pop .35s ease;border:1px solid transparent}.fb.g{border-color:rgba(15,127,90,.35)}.fb.b{border-color:rgba(193,46,74,.35)}.fb s{opacity:.7}.cl .ex p{background:rgba(255,255,255,.6);color:#1c1740}
+.sk{display:inline-block;margin-left:10px;padding:3px 11px;border-radius:999px;background:#FFF1C7;color:#7a5d17;font-size:12px;font-weight:800}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.op{box-shadow:0 10px 22px -18px rgba(45,20,120,.6)}.op:hover:not(:disabled){transform:translateY(-2px)}.gd{box-shadow:0 22px 44px -32px rgba(45,20,120,.5)}.vw{transition:.2s}.vw:hover{transform:translateY(-2px);border-color:#B79BF5;box-shadow:0 14px 26px -18px rgba(45,20,120,.5)}.qc h2{letter-spacing:-.01em}.tb{backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){.fb{animation:none}}
+.vt .vw>p{filter:blur(7px);transition:.2s;cursor:pointer}.vt .vw.rv>p{filter:none}@media print{.vt .vw>p{filter:none}}
+
+.qu{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px}.qu.y{border-color:var(--ok);background:var(--okb)}.qu.x{border-color:var(--no)}
+.qu p{margin:0 0 8px;font-weight:700}.c{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 18px;margin:0 8px 6px 0}.c.on{background:var(--p);color:#fff}
+.t,textarea.t{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}textarea.t{min-height:220px}
+.go{background:var(--p);color:#fff;border:0;border-radius:99px;padding:13px 24px;font-weight:800;margin:8px 8px 8px 0}.msg{font-size:13.5px;color:var(--no);margin-top:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--lav)}
+summary{font-weight:800;padding:12px 0;cursor:pointer;color:var(--hd)}label.k{display:block;padding:6px 0}
+@media print{.tb,.go,.ft{display:none}}
+body{font-size:clamp(15px,.3vw + 14px,17.5px)}
+.bn,.ft,.tb{padding-left:max(16px,calc((100% - 1160px)/2));padding-right:max(16px,calc((100% - 1160px)/2))}
+.hero{padding:clamp(32px,6vw,90px) clamp(16px,4vw,48px) clamp(76px,8vw,120px)}.hero>.wr{max-width:1160px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,70px)}.hero h1 i{font-size:.55em;display:block;line-height:1.3;margin-top:8px;background:linear-gradient(90deg,#F3DFAE,#A78BFA,#F3DFAE);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+.hero .card{display:grid;justify-items:stretch;max-width:440px;width:100%;margin:auto}.card #nm{flex:none;width:100%}.card .ring b{background:#1C1535;color:#F3DFAE;font-size:38px}
+.hero:after{content:"";position:absolute;width:42vmax;height:42vmax;max-width:none;border-radius:50%;background:radial-gradient(rgba(139,92,246,.45),transparent 65%);top:-18vmax;left:35%;animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.map{max-width:1180px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.lst{display:grid;gap:12px}
+.qc{max-width:1160px}.qg,.lg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px;align-items:start}.qg .qu{margin:0}.lg2 .gd{margin:0}
+.vg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.vw{cursor:pointer}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch span{background:var(--lav);border-radius:12px;padding:6px 12px;font-size:14px}.ch i{display:block;font-size:12px;color:var(--mu);margin:0!important}
+.ln .vi,.msg .vi{display:block}.eno .vi{display:none!important}.qu.y .msg{color:var(--ok)}
+.tile,.qu,.gd,.vw{animation:up .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(min(var(--i,0),10)*55ms)}.qu.y{animation:glow .6s}.qu.x{animation:shake .4s}
+.go{transition:.25s;background:linear-gradient(110deg,#6D28D9 40%,#A78BFA 50%,#6D28D9 60%);background-size:250% 100%;box-shadow:0 14px 28px -16px #6D28D9}.go:hover{background-position:-100% 0;transform:translateY(-2px)}.c{transition:.2s}.c:hover:not(:disabled){transform:translateY(-2px);border-color:#8B5CF6}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}@keyframes sheen{to{background-position:-200%}}@keyframes drift{to{transform:translate(-22%,26%) scale(1.2)}}@keyframes glow{40%{box-shadow:0 0 0 6px rgba(15,127,90,.25)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes fall{to{transform:translateY(105vh) rotate(560deg)}}
+.ft{text-align:center}
+@media screen and (max-width:600px){.tw table,.tw tbody,.tw tr,.tw td{display:block}.tw tr:first-child{display:none}.tw tr{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}.tw td{border:0}.tw td:first-child{background:var(--lav);font-weight:800}.tw td+td:before{content:attr(data-h) ": ";font-weight:700;color:var(--p)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.cf{display:none}}
+@media print{*{animation:none!important}.ft{display:flex}}
+textarea.t{min-height:60px;resize:vertical}.qu textarea.t,.qu input.t{margin-bottom:0}.rb{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.rb i{display:block;height:100%;background:linear-gradient(90deg,#6D28D9,#D4B26A)}.pbk{break-before:page}@media screen{.pbk{break-before:auto}}input.t[type=number]{width:100%}.gd p{margin:6px 0}</style></head><body>
+<header class="bn"><span class="mk">A</span><span><b>AURELIA ACADEMY</b><small>IELTS Band 3.5 · Week 5</small></span></header>
+<div id="app"></div>
+<footer class="ft"><span class="mk">A</span><span><b>AURELIA ACADEMY</b><br>Contact: 0964 964 264 | Ms. Angie<br>© 2026 Aurelia Academy. All rights reserved.</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY="aurelia-ielts35-w5-v1";
+let st={n:"",done:{},ok:{},txt:{},ck:{},bad:{},tm:{},info:{},log:[],t0:0,first:0,last:0,tu:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{st.last=Date.now();st.first=st.first||st.last;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L=t=>t.trim().split("\n").map(r=>r.split("|"));
+const nz=t=>t.toLowerCase().replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/can't|can not/g,"cannot").replace(/n't\b/g," not").replace(/i'm/g,"i am").replace(/ha noi/g,"hanoi").replace(/da nang/g,"danang").replace(/[.,!?;]/g," ").replace(/\s+/g," ").trim();
+const P="in;on;at";const sn=(t,p)=>{t=t.toLowerCase().replace(/[’‘]/g,"'").replace(/\s*([,;])\s*/g,"$1 ").replace(/\s+/g," ").trim();return p?t:t.replace(/\.$/,"")};
+const PR=`Online learning is flexible|classroom learning is interactive
+He studied hard|he failed the exam
+The tuition fee is high|many students still apply
+She likes math|her brother likes English
+The job is well-paid|it is very stressful
+Online courses are cheap|they are not as effective as classroom courses
+He has a lot of experience|he doesn't have a degree
+The city is modern|it has many traffic problems
+She wants to study abroad|her parents want her to stay home
+The salary is good|the working hours are long`.split("\n").map(x=>x.split("|"));
+const cp=s=>s[0].toUpperCase()+s.slice(1),lw=s=>s[0].toLowerCase()+s.slice(1),G=f=>PR.map(([a,b])=>`${a}. ${cp(b)}.|${f([lw(a),b,a])}`).join("\n");
+
+// exercise: [id,part,title,guide,type,data]
+const E=[
+["2a",2,"Join with FANBOYS","Join each pair into one compound sentence with the conjunction in brackets. Put a comma before it.","j",`I want to study abroad. I need to improve my English. (and)|I want to study abroad, and I need to improve my English.
+She studied hard. She passed the exam. (so)|She studied hard, so she passed the exam.
+He doesn't like math. He doesn't like physics. (nor)|He doesn't like math, nor does he like physics.
+I want to go to university. I don't have enough money. (but)|I want to go to university, but I don't have enough money.
+You can study alone. You can study in a group. (or)|You can study alone, or you can study in a group.
+The exam was difficult. She passed it. (yet)|The exam was difficult, yet she passed it.
+I stayed home. I was sick. (for)|I stayed home, for I was sick.
+The teacher explained the lesson. The students took notes. (and)|The teacher explained the lesson, and the students took notes.
+I applied for the job. I didn't get it. (but)|I applied for the job, but I didn't get it.
+The library was closed. We studied at home. (so)|The library was closed, so we studied at home.
+She wants to be a doctor. She studies biology. (for)|She wants to be a doctor, for she studies biology./She studies biology, for she wants to be a doctor.
+You can take the bus. You can take the metro. (or)|You can take the bus, or you can take the metro.`],
+["2b",2,"Simple, compound or complex?","Choose the sentence type.","p",`I study English every day.|Simple
+She likes math, and she likes physics.|Compound
+Because it was raining, we stayed home.|Complex
+The teacher gave us homework.|Simple
+I want a good job, so I study hard.|Compound
+Although he was tired, he finished the assignment.|Complex
+The students take notes in class.|Simple
+You can study alone, or you can join a group.|Compound
+Since he was late, he missed the lecture.|Complex
+My sister is a doctor.|Simple
+I applied for the job, but I didn't get it.|Compound
+Because she wants to study abroad, she learns English.|Complex
+The library is quiet.|Simple
+He doesn't like math, nor does he like physics.|Compound
+While he likes math, she likes English.|Complex`,"Simple;Compound;Complex"],
+["3a",3,"Because or because of?","Rewrite with the structure in brackets. Type the whole sentence; commas matter.","j",`I was late because it rained. (because of)|I was late because of the rain./I was late because of the heavy rain.
+She passed the exam because she studied hard. (because of)|She passed the exam because of her hard work.
+He couldn't go to school because he was sick. (because of)|He couldn't go to school because of his sickness./He couldn't go to school because of his illness.
+Because of the traffic, I arrived late. (because)|Because the traffic was heavy, I arrived late./Because there was heavy traffic, I arrived late.
+Because of her hard work, she got a promotion. (because)|Because she worked hard, she got a promotion.
+The class was cancelled because of the bad weather. (because)|The class was cancelled because the weather was bad.
+I want to study abroad because I want a better education. (because of)|I want to study abroad because of my desire for a better education./I want to study abroad because of my wish for a better education.
+Because of the high tuition fee, many students work part-time. (because)|Because the tuition fee is high, many students work part-time.
+He failed the test because he didn't study. (because of)|He failed the test because of his lack of study./He failed the test because of not studying./He failed the test because of his lack of studying.
+Because of the noise, I couldn't concentrate. (because)|Because it was noisy, I couldn't concentrate./Because it was so noisy, I couldn't concentrate.
+She chose this major because of her interest in science. (because)|She chose this major because she was interested in science.
+The students were tired because of the long lecture. (because)|The students were tired because the lecture was long.`],
+["3b",3,"Finish the sentence","Complete each sentence with your own ideas (a full clause).","o",`I study hard because ______.|I want to pass the IELTS exam
+Because of the rain, ______.|we stayed at home
+She wants to be a teacher because ______.|she loves working with children
+The exam was so difficult that ______.|many students failed it
+I took a part-time job so that ______.|I could pay my tuition fee
+Because he didn't prepare, ______.|he failed the interview
+Since the library was closed, ______.|we studied at home
+I want to improve my English so that ______.|I can study abroad
+As it was Sunday, ______.|the school was closed
+Because of her excellent grades, ______.|she received a scholarship`],
+["3c",3,"Cause and result: multiple choice","Score 10/10 to pass.","m",`I was late ___ the heavy traffic.|because of;because;so
+She passed the exam ___ she studied hard.|because;because of;so
+___ it was raining, we stayed home.|Because;Because of;So
+The exam was ___ hard that I couldn't finish it.|so;such;too
+I study hard ___ I can get a good job.|so that;so;because
+He couldn't go out ___ his illness.|because of;because;so
+___ she was tired, she finished the assignment.|Although;Because;So
+I want to study abroad. ___, I need to improve my English.|So;Because;However
+The class was cancelled ___ the bad weather.|because of;because;so that
+She got a scholarship ___ her excellent grades.|because of;because;so`],
+["4a",4,"Contrast with although","Join each pair with Although (also accepted: Though, Even though).","j",G(l=>`Although ${l[0]}, ${l[1]}./Though ${l[0]}, ${l[1]}./Even though ${l[0]}, ${l[1]}.`)],
+["4b",4,"Contrast with however","Write two sentences with However, or use a semicolon: ; however,","j",G(l=>`${l[2]}. However, ${l[1]}./${l[2]}; however, ${l[1]}.`)],
+["4c",4,"Contrast with while / whereas","Join each pair with While (also accepted: Whereas).","j",G(l=>`While ${l[0]}, ${l[1]}./Whereas ${l[0]}, ${l[1]}.`)],
+["4d",4,"Correct the punctuation","Edit each sentence, then check. Do not use although and however together.","f",`Although it was raining. We went out.|Although it was raining, we went out.
+It was raining, however we went out.|It was raining; however, we went out./It was raining. However, we went out.
+Although it was raining, we went out|Although it was raining, we went out.
+He studied hard. However he failed the exam.|He studied hard. However, he failed the exam.
+While he likes math, she likes English|While he likes math, she likes English.
+Although it was raining, however, we went out.|Although it was raining, we went out./It was raining. However, we went out.
+Even though he was tired he finished the work.|Even though he was tired, he finished the work.
+She likes English. Whereas her brother likes math.|She likes English, whereas her brother likes math./While she likes English, her brother likes math.
+Although the job is well-paid it is stressful.|Although the job is well-paid, it is stressful.
+In contrast online learning is flexible.|In contrast, online learning is flexible.`],
+["4e",4,"Contrast: multiple choice","Score 12/12 to pass.","m",`___ it was raining, we went out.|Although;However;While
+It was raining. ___, we went out.|However;Although;While
+___ he likes math, she likes English.|While;Because;However
+He studied hard. ___, he failed the exam.|However;Although;Even though
+___ the job is well-paid, it is stressful.|Although;However;In contrast
+Online learning is flexible. ___, classroom learning is interactive.|However;Although;While
+___ she was tired, she finished the assignment.|Even though;However;In contrast
+The salary is good. ___, the working hours are long.|However;Although;While
+___ online courses are cheap, they are not as effective.|Although;However;In contrast
+She wants to study abroad. ___, her parents want her to stay home.|However;Although;While
+___ he has a lot of experience, he doesn't have a degree.|Although;However;In contrast
+The city is modern. ___, it has many traffic problems.|However;Although;While`],
+["5a",5,"Choose the linking word","Choose the word that fits the function in brackets.","p",`Online learning has many advantages. (1) ___, it is very flexible because students can study at any time. [example]|for example/for instance
+(2) ___, it is often cheaper than classroom learning. [addition]|moreover/in addition
+(3) ___, students can save money on transportation. [result]|as a result/therefore
+(4) ___, there are some disadvantages. [contrast]|however/in contrast
+(5) ___, online courses may not be as interactive as classroom courses. [example]|for instance/for example
+(6) ___, many students find it difficult to concentrate at home. [addition]|also/moreover/in addition
+(7) ___, some skills such as teamwork and communication are better learned in a classroom. [addition]|in addition/moreover
+Some skills (8) ___ teamwork and communication are better learned in a classroom. [before nouns]|such as
+(9) ___, students should choose the learning method that suits them best. [conclusion]|therefore/as a result
+(10) ___, they can combine both methods to get the best results. [contrast]|in contrast/however`,"moreover;in addition;therefore;as a result;for instance;such as;however;in contrast;also;for example"],
+["5c",5,"Linking words: multiple choice","Score 10/10 to pass.","m",`Online learning is flexible. ___, it is cheaper.|Moreover;However;For example
+Online courses are cheap. ___, they may not be effective.|However;Moreover;Therefore
+Many skills, ___ teamwork, are important.|such as;for example;however
+I was late. ___, I missed the bus.|As a result;However;For example
+___, many students use apps to learn English.|For instance;However;Therefore
+The exam was hard. ___, many students failed.|As a result;For example;Moreover
+She studies hard. ___, she takes extra classes.|In addition;However;Therefore
+Online learning is flexible. ___, classroom learning is interactive.|In contrast;Moreover;For example
+I want a scholarship. ___, I need excellent grades.|Therefore;However;Such as
+___, students should combine online and classroom learning.|Therefore;For example;However`],
+["6a",6,"Topic sentences","Write one topic sentence for each question.","o",`Is it better to study alone or in a group?|Studying in a group is more effective than studying alone.
+What are the advantages and disadvantages of online learning?|Online learning has both advantages and disadvantages.
+Why do many students choose to study abroad?|There are several reasons why many students choose to study abroad.
+What is the most important skill for a good job?|Communication skills are the most important for a good job.
+Should students work part-time while studying?|Students should work part-time while studying because it gives them valuable experience.
+Is a university degree necessary for success?|A university degree is not always necessary for success.`],
+["8t",8,"Weekly test: 15 questions","Score 15/15 to pass. Answers are not shown.","t",`I was late ___ the heavy traffic.|because of;because;so
+___ it was raining, we went out.|Although;However;Because
+She studied hard, ___ she passed the exam.|so;but;or
+It was raining. ___, we went out.|However;Although;Therefore
+The exam was ___ hard that I couldn't finish it.|so;such;too
+I study hard ___ I can get a good job.|so that;so;because
+___ he likes math, she likes English.|While;Because;However
+Online courses are cheap. ___, they may not be effective.|However;Moreover;Therefore
+Many skills, ___ teamwork, are important.|such as;for example;however
+He couldn't go out ___ his illness.|because of;because;so
+I want to study abroad. ___, I need to improve my English.|Therefore;However;Moreover
+___ she was tired, she finished the assignment.|Even though;However;In contrast
+The salary is good. ___, the working hours are long.|However;Although;While
+I was late. ___, I missed the bus.|As a result;However;For example
+___ online learning is flexible, it is not as interactive as classroom learning.|Although;However;Therefore`]];
+const W=[
+["2c",2,"Write 10 compound sentences","Write 10 compound sentences about your studies. Use at least 5 different FANBOYS, each with a comma before it.",10,"I study English every day, and I practise speaking with my friends.\nI want to pass the IELTS exam, so I do practice tests every week.\nMy homework was difficult, but I finished it.\nI don't like grammar, nor do I like long reading passages.\nYou can learn online, or you can attend a class.\nI studied hard, for I wanted a scholarship.\nThe lesson was boring, yet I learned something new.\nI take notes in class, and I review them at home.\nI was tired, so I went to bed early.\nI want a good job, but I need more qualifications."],
+["5b",5,"Fix the paragraph","Rewrite the paragraph: remove the extra linking words, join short sentences, and put the commas in the right places.",6,"I want to study abroad. However, I need to improve my English. Therefore, I study hard. In addition, I take online courses, but they are expensive. As a result, I work part-time and save money. For example, I don't buy new clothes. Moreover, I want a scholarship so that I can study abroad.","I want to study abroad. However, I need to improve my English. Therefore, I study hard. Moreover, I take online courses. However, they are expensive. So, I work part-time. In addition, I save money. For example, I don't buy new clothes. Moreover, I want a scholarship. Therefore, I can study abroad."],
+["6b",6,"Write a 110-word paragraph","Is it better to study alone or in a group? Plan: topic sentence; two explanations; one example; concluding sentence. Aim for at least 50% compound or complex sentences and at least 4 linking words.",7,"Studying in a group is more effective than studying alone. First, students can share ideas, and they can help each other understand difficult topics. Moreover, group study motivates students because they feel responsible for their team. For example, my study group helped me pass my English exam although I was very busy. My friends explained the grammar that I did not understand, and we practised together every weekend. In addition, students can learn from their classmates' experiences, so they improve faster. However, some students prefer studying alone because they can concentrate better. Therefore, I think group study is better for most students, but it depends on each person's learning style."],
+["8w",8,"Weekly test: writing (35 minutes)","Is it better to study alone or in a group? About 110 words: topic sentence, 2 explanations, example, conclusion; at least 50% compound or complex sentences; at least 4 linking words. Pass mark: 6/10.",7,""]];
+const MW={"6b":100,"8w":100},PT={"8w":[2,2,2,2,1,1]};
+const CK={"5b":"Removed the unnecessary “However”|Linking words are not overused|Every sentence-initial linking word has a comma|Short sentences are joined correctly","6b":"A clear topic sentence that answers the question|At least 2 explanation sentences|A specific example|A concluding sentence|At least 50% correct compound or complex sentences|Correct punctuation around conjunctions|At least 4 linking words in the right place|About 110 words","8w":"Task achievement (2)|Coherence and cohesion (2)|Grammatical range (2)|Grammatical accuracy (2)|Vocabulary (1)|Word count (1)"};
+const ST=[[1,"Knowledge","Objectives and six grammar lessons"],["v","Vocabulary","105 words with British IPA and audio"],[2,"Sentence types and FANBOYS","Simple, compound, complex"],[3,"Cause and result","because, because of, so that"],[4,"Contrast","although, however, while"],[5,"Linking words","Paragraph connectors"],[6,"Paragraph writing","Topic sentences and a 110-word paragraph"],[7,"Speaking","1–1.5 minute video"],[8,"Weekly test","Test and writing"]];
+const note=t=>{const[a,b]=t.split("~");return a+(b?`<span class="vi"><b>VI</b>${b}</span>`:"")};
+const li=t=>`<ul class="ln">${t.split("\n").map(x=>`<li>${note(x)}</li>`).join("")}</ul>`;
+const K=[["Three sentence types",`Type|Structure|Example
+Simple|one independent clause|I study English.
+Compound|two or more independent clauses joined by FANBOYS or a semicolon|I study English, and I practise speaking.
+Complex|one independent clause + one or more dependent clauses|Because I want a good job, I study English.`,`Independent clause: subject + verb, and it can stand alone.~Mệnh đề độc lập: có chủ ngữ + động từ, đứng một mình thành câu.
+Dependent clause: subject + verb, but it cannot stand alone; it starts with because, although, if, when…~Mệnh đề phụ thuộc: có chủ ngữ + động từ nhưng không đứng một mình; mở đầu bằng liên từ phụ thuộc.`,"Because I want a good job, I study English.","✗ Because I want a good job. → ✓ Because I want a good job, I study English."],
+["FANBOYS and commas",`Conjunction|Meaning|Example
+for|because (formal)|I stayed home, for it was raining.
+and|addition|She studies hard, and she gets good grades.
+nor|and not|He doesn't like math, nor does he like physics.
+but|contrast|I want to go, but I am tired.
+or|choice|You can study alone, or you can join a group.
+yet|contrast (formal)|The exam was hard, yet she passed.
+so|result|I was late, so I missed the bus.`,`Joining two independent clauses: put the comma BEFORE the conjunction.~Nối 2 mệnh đề độc lập: dấu phẩy đứng TRƯỚC liên từ.
+“She sings and dances” has one subject and two verbs, so it is not compound and needs no comma. At IELTS 3.5, use the comma whenever two full clauses are joined.~“She sings and dances” chỉ có 1 chủ ngữ nên không phải câu ghép, không cần phẩy. Nối 2 mệnh đề đầy đủ thì luôn dùng phẩy.
+After nor, the auxiliary comes before the subject: nor does he like physics.~Sau nor, trợ động từ đứng trước chủ ngữ.`,"I study hard, and I pass the exam.","✗ I study hard and I pass the exam. → ✓ I study hard, and I pass the exam."],
+["Cause and result",`Conjunction|Structure|Example
+because|because + clause|I study hard because I want a good job.
+since / as|since / as + clause|Since he was late, he missed the bus.
+so that|so that + S + can / could / will / would + V|I study hard so that I can pass the exam.
+so … that|so + adjective / adverb + that + clause|The exam was so hard that I couldn't finish it.
+because of|because of + noun / noun phrase / V-ing|I was late because of the rain.`,`because + clause (S + V); because of + noun phrase.~because + mệnh đề; because of + danh từ / cụm danh từ / V-ing.
+✗ because of it rained · ✗ because the rain · ✓ because it rained · ✓ because of the rain~Hai lỗi thường gặp và cách sửa.
+so that shows purpose; so … that shows a result.~so that: mục đích; so … that: kết quả.`,"I was late because it rained. = I was late because of the rain.","✗ because of it rained → ✓ because it rained"],
+["Contrast",`Word|Type and pattern|Example
+although / though / even though|subordinating conjunction: Although + clause, main clause|Although it was raining, we went out.
+while / whereas|subordinating conjunction: While + clause, main clause|While he likes math, she likes English.
+however|adverb: It rained. However, + clause|It was raining. However, we went out.
+in contrast|adverb: In contrast, + clause|Online learning is flexible. In contrast, classroom learning is interactive.`,`Although joins two clauses in ONE sentence; there is no comma after although.~Although nối 2 mệnh đề trong 1 câu; không có phẩy sau although.
+However starts the second sentence (or follows a semicolon) and always has a comma after it.~However đứng đầu câu thứ hai (hoặc sau dấu chấm phẩy) và luôn có phẩy sau.
+✗ It rained, however we went out → ✓ It rained; however, we went out.~Dùng dấu chấm phẩy, không dùng dấu phẩy.
+Never use although and however together in one sentence.~Không dùng although và however cùng lúc trong một câu.`,"Although it rained, we went out. = It rained. However, we went out.","✗ Although it rained. We went out. → ✓ Although it rained, we went out."],
+["Linking words",`Function|Linking words|Example
+Addition|moreover, in addition, furthermore, also|Moreover, online courses are cheaper.
+Result|therefore, as a result, consequently, thus|Therefore, students should practise daily.
+Example|for instance, for example, such as|For instance, many students use apps to learn.
+Contrast|however, in contrast, on the other hand|However, there are some disadvantages.`,`Do not overuse them: about one linking word for every 2–3 sentences.~Không lạm dụng: khoảng 1 từ nối cho mỗi 2–3 câu.
+A linking word at the start of a sentence needs a comma after it.~Từ nối đứng đầu câu phải có dấu phẩy sau.
+such as + noun phrase; for example + a sentence.~such as + danh từ; for example + câu hoàn chỉnh.`,"Many subjects, such as math and English, are important.","✗ such as math is important → ✓ For example, math is important."],
+["Paragraph structure",`Part|Job|Starter
+Topic sentence|states the main idea and answers the question|Studying in a group is …
+Explanation (2 sentences)|explains the main idea|First, … / Moreover, …
+Example|gives a specific example|For example, …
+Concluding sentence|sums up|Therefore, …`,`Every sentence must support the topic sentence.~Mọi câu phải bám sát câu chủ đề.
+Delete any sentence that is off-topic.~Câu lạc đề phải được loại bỏ.`,"Studying in a group is more effective than studying alone.","✗ an off-topic sentence about food → ✓ delete it"]];
+const VC=[["School and study","noun","school:/skuːl/:trường học;university:/ˌjuːnɪˈvɜːsəti/:đại học;college:/ˈkɒlɪdʒ/:cao đẳng;student:/ˈstjuːdənt/:học sinh, sinh viên;teacher:/ˈtiːtʃə/:giáo viên;professor:/prəˈfesə/:giáo sư;principal:/ˈprɪnsəpəl/:hiệu trưởng;classmate:/ˈklɑːsmeɪt/:bạn cùng lớp;subject:/ˈsʌbdʒɪkt/:môn học;major:/ˈmeɪdʒə/:chuyên ngành;degree:/dɪˈɡriː/:bằng cấp;exam:/ɪɡˈzæm/:kỳ thi;test:/test/:bài kiểm tra;homework:/ˈhəʊmwɜːk/:bài tập về nhà;research:/rɪˈsɜːtʃ/:nghiên cứu;assignment:/əˈsaɪnmənt/:bài tập lớn;lecture:/ˈlektʃə/:bài giảng;seminar:/ˈsemɪnɑː/:hội thảo;library:/ˈlaɪbrəri/:thư viện;laboratory:/ləˈbɒrətri/:phòng thí nghiệm;curriculum:/kəˈrɪkjələm/:chương trình học;syllabus:/ˈsɪləbəs/:đề cương môn học;semester:/sɪˈmestə/:học kỳ;tuition fee:/tjuˈɪʃən fiː/:học phí;scholarship:/ˈskɒləʃɪp/:học bổng;certificate:/səˈtɪfɪkət/:chứng chỉ;graduation:/ˌɡrædʒuˈeɪʃən/:lễ tốt nghiệp;knowledge:/ˈnɒlɪdʒ/:kiến thức;skill:/skɪl/:kỹ năng;concentration:/ˌkɒnsənˈtreɪʃən/:sự tập trung"],
+["Reasons and results","noun","reason:/ˈriːzən/:lý do;cause:/kɔːz/:nguyên nhân;effect:/ɪˈfekt/:ảnh hưởng;result:/rɪˈzʌlt/:kết quả;consequence:/ˈkɒnsɪkwəns/:hậu quả;purpose:/ˈpɜːpəs/:mục đích;aim:/eɪm/:mục tiêu;goal:/ɡəʊl/:mục tiêu;motivation:/ˌməʊtɪˈveɪʃən/:động lực;decision:/dɪˈsɪʒən/:quyết định;solution:/səˈluːʃən/:giải pháp;factor:/ˈfæktə/:yếu tố;influence:/ˈɪnfluəns/:ảnh hưởng;impact:/ˈɪmpækt/:tác động;outcome:/ˈaʊtkʌm/:kết quả;benefit:/ˈbenɪfɪt/:lợi ích;drawback:/ˈdrɔːbæk/:nhược điểm;advantage:/ədˈvɑːntɪdʒ/:ưu điểm;disadvantage:/ˌdɪsədˈvɑːntɪdʒ/:bất lợi;opportunity:/ˌɒpəˈtjuːnəti/:cơ hội;challenge:/ˈtʃælɪndʒ/:thách thức;difficulty:/ˈdɪfɪkəlti/:khó khăn;problem:/ˈprɒbləm/:vấn đề;improvement:/ɪmˈpruːvmənt/:sự cải thiện;success:/səkˈses/:thành công"],
+["Pros and cons","adj.","pro:/prəʊ/:ưu điểm:noun;con:/kɒn/:nhược điểm:noun;positive:/ˈpɒzətɪv/:tích cực;negative:/ˈneɡətɪv/:tiêu cực;strength:/streŋθ/:điểm mạnh:noun;convenient:/kənˈviːniənt/:tiện lợi;flexible:/ˈfleksəbəl/:linh hoạt;expensive:/ɪkˈspensɪv/:đắt;cheap:/tʃiːp/:rẻ;efficient:/ɪˈfɪʃənt/:hiệu quả;time-consuming:/ˈtaɪm kənˌsjuːmɪŋ/:tốn thời gian;challenging:/ˈtʃælɪndʒɪŋ/:thách thức;limited:/ˈlɪmɪtɪd/:hạn chế;weakness:/ˈwiːknəs/:điểm yếu:noun;harmful:/ˈhɑːmfəl/:có hại;useful:/ˈjuːsfəl/:hữu ích;useless:/ˈjuːsləs/:vô ích;effective:/ɪˈfektɪv/:hiệu quả;ineffective:/ˌɪnɪˈfektɪv/:không hiệu quả;practical:/ˈpræktɪkəl/:thực tế;theoretical:/ˌθɪəˈretɪkəl/:lý thuyết;demanding:/dɪˈmɑːndɪŋ/:đòi hỏi cao;stressful:/ˈstresfəl/:căng thẳng;rewarding:/rɪˈwɔːdɪŋ/:đáng giá;beneficial:/ˌbenɪˈfɪʃəl/:có lợi"],
+["Work","noun","job:/dʒɒb/:công việc;career:/kəˈrɪə/:sự nghiệp;profession:/prəˈfeʃən/:nghề nghiệp;occupation:/ˌɒkjuˈpeɪʃən/:nghề;application:/ˌæplɪˈkeɪʃən/:đơn xin việc;CV:/ˌsiː ˈviː/:sơ yếu lý lịch (Mỹ: resume);salary:/ˈsæləri/:lương;wage:/weɪdʒ/:tiền công;bonus:/ˈbəʊnəs/:tiền thưởng;benefits:/ˈbenɪfɪts/:phúc lợi;office:/ˈɒfɪs/:văn phòng;company:/ˈkʌmpəni/:công ty;customer:/ˈkʌstəmə/:khách hàng;colleague:/ˈkɒliːɡ/:đồng nghiệp;manager:/ˈmænɪdʒə/:quản lý;employee:/ɪmˈplɔɪiː/:nhân viên;employer:/ɪmˈplɔɪə/:chủ lao động;interview:/ˈɪntəvjuː/:phỏng vấn;contract:/ˈkɒntrækt/:hợp đồng;promotion:/prəˈməʊʃən/:thăng chức;experience:/ɪkˈspɪəriəns/:kinh nghiệm;qualification:/ˌkwɒlɪfɪˈkeɪʃən/:bằng cấp, trình độ;responsibility:/rɪˌspɒnsəˈbɪləti/:trách nhiệm;teamwork:/ˈtiːmwɜːk/:làm việc nhóm;deadline:/ˈdedlaɪn/:hạn chót"]];
+const CX="Because I want to study abroad, I learn English every day.\nBecause she studied hard, she passed the exam.\nAlthough online learning is flexible, classroom learning is interactive.\nAlthough he has a lot of experience, he doesn't have a degree.\nWhile he likes math, she likes English.\nSince the library was closed, we studied at home.\nI study hard so that I can get a good job.\nThe exam was so hard that I couldn't finish it.\nEven though she was tired, she finished the assignment.\nAs it was Sunday, the school was closed.";
+const SP=[["Describe your favourite subject at school. Why do you like it?","What is the subject? → Why do you like it? (because…) → How does it help you? → What do you want to do in the future?"],["Talk about a job you want to do in the future.","What job? → Why do you want it? (because…) → What skills do you need? → What will you do to achieve it?"],["Do you prefer studying alone or in a group? Why?","Your choice → Reasons (because…, although…) → Example → Conclusion (therefore…)"]];
+const SM="Hello, my name is Lan. Today I would like to talk about my favourite subject at school.\n\nFirst, I want to say that my favourite subject is English. Because I love languages, I study English every day. Moreover, English is very useful for my future career. For example, I can communicate with people from other countries, and I can find a good job. Although English grammar is difficult, I still enjoy learning it. However, I sometimes make mistakes when I speak. Therefore, I practise speaking with my friends every week. I think English is the most important subject for me. Thank you for listening.";
+const SR=[["Fluency and coherence",2],["Grammar",3],["Vocabulary",2],["Pronunciation",2],["Task achievement",1]];
+
+const ids=p=>[...E,...W].filter(x=>x[1]===p).map(x=>x[0]);
+const pd=p=>p===1?!!st.done.th:p==="v"?!!st.done.vc:p===7?!!st.done.sp:ids(p).every(i=>st.done[i]);
+const at=p=>ST.findIndex(s=>s[0]===p),open_=p=>!at(p)||pd(ST[at(p)-1][0]);
+const pct=()=>Math.round(ST.filter(s=>pd(s[0])).length/9*100);
+function page(h,back){$("#app").innerHTML=`<header class="tb"><span class="mk">A</span><span class="tbn">AURELIA ACADEMY</span><button class="bk" id="bk" aria-label="Back">←</button><div class="pg"><i style="width:${pct()}%"></i></div><span class="cbx">${pct()}%</span></header><div class="qc${st.lang==="en"?" eno":""}">${h}</div>`;document.body.className="q";$("#bk").onclick=back||home;scrollTo(0,0)}
+function party(){for(let i=0;i<50;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${["#D4B26A","#8B5CF6","#A78BFA","#F3DFAE"][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(e);setTimeout(()=>e.remove(),2800)}}
+const tile=(id,n,t,sm,ok,lk,i)=>`<button class="tile${ok?" dn":""}${lk?" lk":""}${id==="r"?" fin":""}" style="--i:${i||0}" data-go="${id}" ${lk?"disabled":""}><span class="tn">${lk?"🔒":ok?"✓":n}</span><span><b>${t}</b><small>${sm}</small></span></button>`;
+const go=()=>$$("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go,e=E.find(x=>x[0]===g),w=W.find(x=>x[0]===g);g==="r"?report():e?quiz(e):w?write(w):part(g==="v"?g:+g)});
+function home(){document.body.className="";const c=ST.find(s=>!pd(s[0]))||ST[0];$("#app").innerHTML=`<section class="hero"><div class="wr"><div><span class="br">IELTS BAND 3.5 · WEEK 5</span><h1>Joining Ideas<br><i>Compound and Complex Sentences</i></h1><p>Learn the rules, build your vocabulary, practise until every answer is right, then write, take the weekly test and save your report.</p></div><div class="card"><div class="ring" style="--v:${pct()}"><b>${pct()}%</b></div><input id="nm" placeholder="Enter your full name" aria-label="Full name" value="${esc(st.n)}"><button class="btn" id="cont">${pct()?"Continue":"Start"}: ${c[1]}</button></div></div></section><div class="map">${ST.map((s,i)=>tile(s[0],i+1,s[1],s[2],pd(s[0]),!open_(s[0]),i)).join("")}${tile("r","★","My report","Results, mistake log and PDF",0,0,7)}</div>`;$("#nm").oninput=e=>{st.n=e.target.value;save()};$("#cont").onclick=()=>part(c[0]);go()}
+const table=t=>`<div class="tw"><table>${t.split("\n").map((r,i)=>"<tr>"+r.split("|").map((c,j)=>i?`<td data-h="${t.split("\n")[0].split("|")[j]}">${c}</td>`:`<th>${c}</th>`).join("")+"</tr>").join("")}</table></div>`;
+const lgb=()=>`<div class="lgw"><span class="lgl">Language · Ngôn ngữ</span><div class="lg" role="group" aria-label="Language mode">${[["en","English"],["bi","English + Tiếng Việt"]].map(([k,n])=>`<button data-lg="${k}" aria-pressed="${st.lang===k||(k==="bi"&&st.lang!=="en")}">${n}</button>`).join("")}</div></div>`;
+const lang=()=>$$("[data-lg]").forEach(b=>b.onclick=()=>{st.lang=b.dataset.lg;save();$(".qc").classList.toggle("eno",st.lang==="en");$$("[data-lg]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+let VO;const speak=t=>{try{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en[-_]GB$/i.test(v.lang));VO=v.find(x=>/Daniel|Serena|Kate|Hazel|Sonia|Libby|Ryan|Google UK/i.test(x.name))||v[0];u.lang="en-GB";if(VO)u.voice=VO;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const head=p=>`<div class="mt">STEP ${at(p)+1} / 9</div><h2 class="big">${ST[at(p)][1]}</h2>`;
+function part(p){if(p===1){page(`${head(p)}${lgb()}<div class="bi"><p>By the end of this week you can identify simple, compound and complex sentences; join clauses with FANBOYS and the correct comma; use because / because of and although / however correctly; place linking words correctly; write a 110-word paragraph; and speak for 1–1.5 minutes about education or work.</p><p class="vi"><b>VI</b>Sau tuần này, em nhận diện được câu đơn, ghép, phức; nối câu bằng FANBOYS có dấu phẩy; dùng đúng because/because of, although/however và từ nối; viết đoạn 110 từ và nói 1–1,5 phút về giáo dục hoặc công việc.</p></div><div class="lg2">${K.map(([t,x,pt,ex,er],i)=>`<article class="gd" style="--i:${i}"><h3>Lesson ${i+1} · ${t}</h3>${Array.isArray(x)?x.map(([h,c])=>`<h4>${h}</h4>${chips(c)}`).join(""):table(x)}${li(pt)}<p class="gx">Example: <i>${ex}</i></p><p class="er">${er}</p></article>`).join("")}</div><button class="go" id="ok">Complete and continue</button> <button class="go" id="kp">Save knowledge as PDF</button>`);lang();$("#kp").onclick=kp;$("#ok").onclick=()=>{st.done.th=1;save();part("v")};return}
+if(p===7){speaking();return}
+if(p==="v"){page(`${head(p)}<p class="gx">Listen, repeat aloud, then hide the meanings and test yourself. Audio uses a British voice when your device has one.</p><button class="go" id="vt" aria-pressed="false">Self-test: hide meanings</button>${VC.map(([t,dp,w])=>`<h3 class="sh">${t}</h3><div class="vg">${w.split(";").map((z,i)=>{const[a,ipa,m,po]=z.split(":"),pos=po||dp;return`<div class="vw" style="--i:${i}"><b>${a}</b> <em>${pos}</em><small>BrE ${ipa}</small><button class="sp" data-s="${a}" aria-label="Listen to ${a}">🔊</button><p>${m}</p></div>`}).join("")}</div>`).join("")}<button class="go" id="ok">Complete and continue</button>`);
+$$("[data-s]").forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.s)});$$(".vw").forEach(c=>c.onclick=()=>c.classList.toggle("rv"));$("#vt").onclick=e=>{const on=$(".qc").classList.toggle("vt");e.target.textContent=on?"Show meanings":"Self-test: hide meanings";e.target.setAttribute("aria-pressed",on)};$("#ok").onclick=()=>{st.done.vc=1;save();part(2)};return}
+page(`${head(p)}<div class="lst">${[...E,...W].filter(x=>x[1]===p).sort((a,b)=>a[0]<b[0]?-1:1).map((x,i)=>tile(x[0],i+1,x[2],st.done[x[0]]?"Mastered":"Not yet mastered",st.done[x[0]],0,i)).join("")}</div>${pd(p)&&p<8?`<button class="go" id="nx">Next step</button>`:""}`);go();if($("#nx"))$("#nx").onclick=()=>part(p+1)}
+function quiz([id,p,title,guide,type,data,opt]){const Q=L(data),A=st.ok[id]||(st.ok[id]={}),B=st.bad[id]||(st.bad[id]={}),pick={},tries={};
+const opts=Q.map(q=>type==="p"?(opt||P).split(";"):type==="m"||type==="t"?q[1].split(";").sort(()=>Math.random()-.5):null);
+const key=q=>type==="m"||type==="t"?[q[1].split(";")[0]]:q[1].split("/");
+const same=(q,v)=>type==="o"?words(v)>=3:"jf".includes(type)?/^[A-Z]/.test(v)&&key(q).some(k=>sn(k,type==="f")===sn(v,type==="f")):key(q).some(k=>nz(k)===nz(v));
+const fld=(q,i)=>type==="i"?`<input class="t" data-t="${i}" aria-label="Question ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`:`<textarea class="t" data-t="${i}" rows="2" aria-label="Question ${i+1}" spellcheck="false">${type==="f"?esc(q[0]):""}</textarea>`;
+page(`<div class="mt">STEP ${at(p)+1} / 9</div><h2>${title}</h2><p class="gx">${guide}</p><div class="qg">${Q.map((q,i)=>`<div class="qu" style="--i:${i}" id="q${i}"><p>${i+1}. ${type==="f"?"Edit the sentence below.":q[0]}</p>${opts[i]?opts[i].map(o=>`<button class="c" data-i="${i}" data-v="${o}">${o}</button>`).join(""):fld(q,i)}<div class="msg" aria-live="polite"></div></div>`).join("")}</div><p id="sum" class="gx" hidden></p><button class="go" id="chk">Check answers</button><button class="go" id="re">Start again</button>`,()=>part(p));
+const lock=i=>{const d=$("#q"+i);d.className="qu y";d.querySelectorAll("button,input,textarea").forEach(e=>e.disabled=true);d.querySelector(".msg").textContent=""};
+const done=(q,i)=>{if(type==="o")$("#q"+i).querySelector(".msg").innerHTML="Model: "+esc(q[1]);else if(q[2])$("#q"+i).querySelector(".msg").innerHTML=note(q[2])};
+Q.forEach((q,i)=>{if(A[i]!=null){const d=$("#q"+i);if(opts[i])d.querySelectorAll(".c").forEach(b=>b.classList.toggle("on",b.dataset.v===A[i]));else d.querySelector("[data-t]").value=A[i];lock(i);done(q,i)}});
+$$(".c").forEach(b=>b.onclick=()=>{pick[b.dataset.i]=b.dataset.v;$$(`.c[data-i="${b.dataset.i}"]`).forEach(x=>x.classList.toggle("on",x===b))});
+$("#chk").onclick=()=>{Q.forEach((q,i)=>{if(A[i]!=null)return;const inp=$(`[data-t="${i}"]`),v=inp?inp.value.trim():pick[i];if(!v||(type==="f"&&v===q[0]))return;const d=$("#q"+i);if(same(q,v)){A[i]=v;lock(i);done(q,i)}else{tries[i]=(tries[i]||0)+1;B[i]=1;d.className="qu x";d.querySelector(".msg").textContent=type==="t"?"Not correct.":type==="o"?"Write a full answer (at least 3 words).":tries[i]>1?"Answer: "+key(q).join(" or ")+". Now type or choose it.":"jf".includes(type)&&!/^[A-Z]/.test(v)?"Start the sentence with a capital letter.":"Not yet. Check the rule and try again.";if(type!=="o"){const g=st.log.find(l=>l[0]===title&&l[1]===q[0]);if(g){g[2]=v;g[4]=(g[4]||1)+1}else st.log.push([title,q[0],v,key(q)[0],1])}}});
+const n=Object.keys(A).length;if(n===Q.length){st.done[id]=1;party()}save();const m=$("#sum");m.hidden=false;m.textContent=`${n}/${Q.length} correct. `+(n===Q.length?"Mastered. Use the ← button to continue.":"Fix or finish the rest, then check again.")};
+$("#re").onclick=()=>{delete st.ok[id];delete st.done[id];save();quiz(E.find(x=>x[0]===id))}}
+const words=t=>(t.match(/[A-Za-zÀ-ỹ0-9'’.]+/g)||[]).length;
+const LK="first|moreover|in addition|for example|for instance|however|therefore|as a result|in contrast|furthermore|consequently|also";
+function check(id,t,min){const s=t.split(/[.!?]+(?=\s|$)|\n/).filter(x=>words(x)>2),m=[];
+if(s.length<min)m.push(`Write at least ${min} sentences (you have ${s.length}).`);
+if(id==="2c"){const f=new Set((t.toLowerCase().match(/, (for|and|nor|but|or|yet|so) /g)||[]).map(x=>x.trim()));if(f.size<5)m.push(`Use 5 different FANBOYS, each after a comma (found ${f.size}).`)}
+if(new RegExp(`(^|[.!?]\\s+|\\n)(${LK})\\b(?!,)`,"i").test(t))m.push("Put a comma after every linking word at the start of a sentence.");
+if(MW[id]&&words(t)<MW[id])m.push(`Write about 110 words, at least ${MW[id]} (you have ${words(t)}).`);
+if(id==="5b"&&(t.match(/however/gi)||[]).length>1)m.push("Remove the unnecessary repeated “However”.");
+if(MW[id]){const cx=s.filter(x=>/, (for|and|nor|but|or|yet|so) |\b(because|although|though|while|whereas|since|so that|when|if)\b|^\s*as /i.test(x)).length,lk=(t.match(new RegExp(`(^|[.!?]\\s+|\\n)(${LK})\\b`,"gi"))||[]).length;if(s.length&&cx/s.length<.5)m.push(`At least 50% of sentences must be compound or complex (found ${cx} of ${s.length}).`);if(lk<4)m.push(`Use at least 4 linking words (found ${lk}).`)}
+return m}
+function write([id,p,title,prompt,min,sample,pre]){const c=CK[id]?CK[id].split("|"):["I compared my work with the model and fixed my grammar"],v=st.ck[id]||[];
+page(`<div class="mt">STEP ${at(p)+1} / 9</div><h2>${title}</h2><p class="gx">${prompt}</p>${id==="8w"?`<button class="go" id="tm">Start the timer</button> <b id="clk" role="timer"></b>`:""}<textarea class="t" id="w" aria-label="Your writing" placeholder="Write in full sentences…">${esc(st.txt[id]??(pre||""))}</textarea><div id="wc" class="mt"></div><button class="go" id="sb">Check my writing</button><div id="fb" class="msg" aria-live="polite"></div><div id="more" hidden>${sample?`<div class="ps"><b>Model answer</b><p>${sample.replace(/\n/g,"<br>")}</p></div>`:""}<div class="gd"><h3>${id==="8w"?"Marking (with your teacher)":"Self-check"}</h3>${c.map((x,i)=>`<label class="k"><input type="checkbox" data-k="${i}" ${v[i]?"checked":""}> ${x}</label>`).join("")}</div><button class="go" id="fin">Confirm</button><div id="res" class="gx" hidden></div></div>`,()=>{clearInterval(timer);part(p)});
+const w=$("#w"),count=()=>$("#wc").textContent=words(w.value)+" words";count();w.oninput=()=>{st.txt[id]=w.value;delete st.done[id];$("#more").hidden=true;save();count()};
+$("#sb").onclick=()=>{const m=check(id,w.value,min);$("#fb").textContent=m.join(" ");$("#more").hidden=!!m.length};
+$("#fin").onclick=()=>{const b=$$("[data-k]").map(x=>x.checked),sc=b.reduce((a,x,i)=>a+(x?(PT[id]||[])[i]:0),0),ok=id==="8w"?(st.tm["8w"]=sc,st.tu=st.t0?Math.round((Date.now()-st.t0)/1000):0,sc>=6):b.every(Boolean);st.ck[id]=b;if(ok){st.done[id]=1;party()}else delete st.done[id];save();const r=$("#res");r.hidden=false;r.textContent=(id==="8w"?`Score: ${sc}/10. `:"")+(ok?"Passed!":"Not passed yet. Improve your work and check again.")};
+if(id==="8w"){const tick=()=>{if(!st.t0||!$("#clk"))return;const s=Math.max(0,2100-Math.floor((Date.now()-st.t0)/1000));$("#clk").textContent=s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):"Time is up. Please finish now."};$("#tm").onclick=()=>{st.t0=Date.now();save();tick()};clearInterval(timer);timer=setInterval(tick,500);tick()}}
+let timer;
+
+function speaking(){const d=st.sp||(st.sp={topic:-1,link:"",self:"",t:[0,0,0,0,0],cm:""}),tt=()=>d.t.reduce((a,x)=>a+(+x||0),0);
+page(`${head(7)}<p class="gx">Record one video of 1–1.5 minutes about education or work. Show your face, use good light and clear sound, and do not edit the video. Use at least 3 compound or complex sentences and at least 3 linking words.</p><h3 class="sh">1. Choose a topic</h3><div class="qg">${SP.map((s,i)=>`<div class="qu"><p>Topic ${i+1}: ${s[0]}</p><button class="c${d.topic===i?" on":""}" data-tp="${i}">Choose topic ${i+1}</button><p class="gx">${s[1]}</p></div>`).join("")}</div><div class="lg2"><article class="gd"><h3>Template</h3><p>Opening (10–15 s): Hello, my name is ___. Today I would like to talk about ___.</p><p>Body (40–60 s): First, I want to say that ___. Because ___, I ___. Moreover, ___. For example, ___. Although ___, ___. However, ___.</p><p>Closing (10–15 s): Therefore, I think ___. Thank you for listening.</p></article><article class="gd"><h3>Model talk</h3><p>${SM.replace(/\n\n/g,"</p><p>")}</p><p class="gx">About 1 minute 10 seconds at a slow pace.</p></article></div><h3 class="sh">2. Submit</h3><input class="t" id="lk" placeholder="Video link (Google Drive or unlisted YouTube)" aria-label="Video link" value="${esc(d.link)}"><input class="t" id="sf" type="number" min="0" max="10" placeholder="Your self-score (0–10)" aria-label="Self-score" value="${esc(d.self)}"><h3 class="sh">3. Teacher marking (pass: 6/10)</h3><div class="qg">${SR.map((r,i)=>`<label class="k">${r[0]} (max ${r[1]}) <input class="t" type="number" min="0" max="${r[1]}" data-r="${i}" value="${d.t[i]||""}"></label>`).join("")}</div><textarea class="t" id="cm" placeholder="Teacher comment" aria-label="Teacher comment">${esc(d.cm)}</textarea><p class="gx" id="tot"></p><button class="go" id="fin">Confirm</button><div id="res" class="gx" role="status"></div>`,()=>home());
+const up=()=>{d.link=$("#lk").value;d.self=$("#sf").value;d.cm=$("#cm").value;$$("[data-r]").forEach(x=>d.t[+x.dataset.r]=Math.min(+x.max,Math.max(0,+x.value||0)));$("#tot").textContent=`Teacher total: ${tt()}/10`;save()};up();app.oninput=()=>{if($("#lk"))up()};
+$$("[data-tp]").forEach(b=>b.onclick=()=>{d.topic=+b.dataset.tp;$$("[data-tp]").forEach(x=>x.classList.toggle("on",x===b));save()});
+$("#fin").onclick=()=>{up();const m=[];if(d.topic<0)m.push("Choose a topic.");if(!d.link.trim())m.push("Add your video link.");if(d.self==="")m.push("Add your self-score.");if(tt()<6)m.push("The teacher score must be at least 6/10.");$("#res").innerHTML=m.length?m.join(" "):`Passed! <button class="go" id="nx2">Next step</button>`;if(m.length)delete st.done.sp;else{st.done.sp=1;party();$("#nx2").onclick=()=>part(8)}save()}}
+const sc=id=>{const e=E.find(x=>x[0]===id),A=st.ok[id]||{},B=st.bad[id]||{};return[Object.keys(A).filter(i=>!B[i]).length,L(e[5]).length]};
+const cl=x=>esc(String(x??"")).replace(/[|\n]/g," ");
+function report(){const ex=E.map(e=>({id:e[0],t:e[2],p:e[1],s:sc(e[0]),d:st.done[e[0]]})),wr=W.map(w=>({id:w[0],t:w[2],p:w[1],d:st.done[w[0]],x:st.txt[w[0]]})),tm=Math.min(10,st.tm["8w"]||0),spd=st.sp||{topic:-1,link:"",self:"",t:[0,0,0,0,0],cm:""},sp=spd.t.reduce((a,x)=>a+(+x||0),0),got=ex.reduce((a,x)=>a+x.s[0],0)+tm+sp,tot=ex.reduce((a,x)=>a+x.s[1],0),max=tot+20,pc=Math.round(got/max*100),gr=pc>=90?"Excellent":pc>=75?"Good":pc>=60?"Pass":"Keep going",inf=st.info,fin=ST.filter(s=>pd(s[0])),rt=x=>x.s[1]?x.s[0]/x.s[1]:1,ft=ex.reduce((a,x)=>a+x.s[0],0),dt=t=>t?new Date(t).toLocaleDateString("en-GB"):"—",weak=[...ex].filter(x=>x.d&&rt(x)<.8).sort((a,b)=>rt(a)-rt(b)).slice(0,4),
+fi=(k,l)=>`<label class="k">${l}<input class="t" data-f="${k}" value="${esc(inf[k]||"")}"></label>`,bar=(a,b)=>`<div class="rb"><i style="width:${b?a/b*100:0}%"></i></div>`,
+oa=id=>{const e=E.find(x=>x[0]===id),A=st.ok[id]||{};return table("Prompt|Student answer|Model answer\n"+L(e[5]).map((q,i)=>[q[0],A[i]||"(not answered)",q[1]].map(cl).join("|")).join("\n"))},
+ticks=id=>{const c=st.ck[id];return c?`${c.filter(Boolean).length}/${c.length} self-check items ticked`:"self-check not completed"},
+todo=ST.filter(s=>!pd(s[0])).map(s=>s[1]);
+page(`<section class="pbk"><h2 class="big">Week 5 learning report</h2><p><b>IELTS Band 3.5 · Joining Ideas</b> · Printed ${dt(Date.now())}</p><div class="qg">${fi("n","Student name")}${fi("c","Class")}${fi("i","Student ID")}${fi("t","Teacher")}</div>
+<h3 class="sh">Teacher summary</h3><div class="ps"><p><b>Progress:</b> ${fin.length}/9 steps complete${todo.length?`. Not yet complete: ${todo.join(", ")}`:". All steps complete"}.</p><p><b>Score:</b> ${got}/${max} (${pc}%), grade <b>${gr}</b>. Auto-marked first-try accuracy: ${ft}/${tot} (${Math.round(ft/tot*100)}%). Writing test ${tm}/10 and speaking ${sp}/10.</p><p><b>Activity:</b> started ${dt(st.first)}, last active ${dt(st.last)}. Weekly test time: ${st.tu?Math.round(st.tu/60)+" min (limit 35)":"not recorded"}. Wrong attempts logged: ${st.log.reduce((a,l)=>a+(l[4]||1),0)} on ${st.log.length} questions.</p><p><b>Weakest exercises:</b> ${weak.length?weak.map(x=>`${x.t} (${x.s[0]}/${x.s[1]})`).join("; "):"none below 80% on the first try"}.</p><p><b>Please review:</b> open answers in 3B and 6A; writing in 2C, 5B, 6B; weekly test writing and speaking. Scores for the weekly test writing and speaking are typed into the app by the student, so verify them.</p></div><p class="gx">Grades: Excellent ≥ 90%, Good 75–89%, Pass 60–74%, Keep going below 60%.</p></section>
+<section class="pbk"><h3 class="sh">Status by step</h3>${ST.map(s=>`<div class="ps"><b>${s[1]}</b> · ${pd(s[0])?"✓ Complete":"Not complete"}${s[0]===1||s[0]==="v"?"":ex.filter(x=>x.p===s[0]).map(x=>`<div class="ms">${x.t} <small>${x.s[0]}/${x.s[1]} first try · ${x.d?"mastered":"not mastered"}</small>${bar(x.s[0],x.s[1])}</div>`).join("")+wr.filter(x=>x.p===s[0]).map(x=>`<div class="ms">${x.t} <small>${x.d?"✓ passed":"not yet"}${x.x?` · ${words(x.x)} words`:""}</small></div>`).join("")}</div>`).join("")}</section>
+<section class="pbk"><h3 class="sh">Student work to review</h3><h4>3B · Finish the sentence</h4>${oa("3b")}<h4>6A · Topic sentences</h4>${oa("6a")}${wr.map(x=>`<h4>${x.t}</h4><p class="gx">${x.d?"✓ Passed":"Not passed yet"} · ${ticks(x.id)}${x.id==="8w"?` · marks recorded in app: ${tm}/10`:""}</p><p style="white-space:pre-wrap">${x.x?esc(x.x):"(nothing written)"}</p>`).join("")}<h4>Speaking</h4><p>${spd.topic>=0?`Topic ${spd.topic+1}: ${SP[spd.topic][0]}<br>Video: ${esc(spd.link)||"(no link)"}<br>Self-score: ${esc(spd.self)||"—"}/10<br>Teacher marks recorded in app: ${SR.map((r,i)=>`${r[0]} ${spd.t[i]||0}/${r[1]}`).join(", ")} = ${sp}/10<br>Comment: ${esc(spd.cm)||"—"}`:"No speaking submission yet."}</p></section>
+<section class="pbk"><h3 class="sh">Mistake log</h3>${st.log.length?table("Exercise|Question|Last wrong answer|Correct answer|Wrong tries\n"+st.log.map(l=>[l[0],l[1],l[2],l[3],l[4]||1].map(cl).join("|")).join("\n")):"<p>No mistakes logged.</p>"}<h3 class="sh">Key points to remember</h3>${li(K.map(k=>k[4]).join("\n"))}<label class="k">Teacher advice<textarea class="t" data-f="a">${esc(inf.a||"")}</textarea></label><p>Teacher signature: ____________ · Ms. Angie · Aurelia Academy</p></section><p class="gx">Save the PDF, then submit it in your class Google Classroom.</p><button class="go" id="pr">Save as PDF</button><button class="go" id="rs">Reset all progress</button>`);
+app.oninput=e=>{if(e.target.dataset.f){inf[e.target.dataset.f]=e.target.value;save()}};$("#pr").onclick=()=>print();$("#rs").onclick=e=>{if(e.target.dataset.sure){st={n:st.n,done:{},ok:{},bad:{},txt:{},ck:{},log:[],t0:0,tm:{},info:{},first:0,last:0,tu:0,lang:st.lang};save();home()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to erase everything"}}}
+function kp(){part(1);$$(".go,.lgw").forEach(x=>x.remove());const q=$(".qc");q.classList.remove("eno");q.insertAdjacentHTML("beforeend",`<h2 class="big pbk">Vocabulary (105 words)</h2>${VC.map(([t,dp,w])=>`<h3 class="sh">${t}</h3>`+table("Word|IPA|Meaning\n"+w.split(";").map(z=>z.split(":").slice(0,3).join("|")).join("\n"))).join("")}<h3 class="sh pbk">Model compound sentences</h3>${li(W[0][5])}<h3 class="sh">Model complex sentences</h3>${li(CX)}<h3 class="sh pbk">Model paragraph</h3><p>${W[2][5]}</p><h3 class="sh">Model speaking talk</h3><p>${SM.replace(/\n\n/g,"</p><p>")}</p>`);addEventListener("afterprint",()=>part(1),{once:true});setTimeout(print,400)}
+
+home();
+</script></body></html>
